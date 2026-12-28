@@ -1,0 +1,27 @@
+<!-- 0.5초마다 전역 경로를 다시 계산. 막히면 기다렸다가 다시 시도하고, 사람 옆에서 제자리 회전은 하지 않는다 -->
+<root BTCPP_format="4" main_tree_to_execute="Main">
+  <BehaviorTree ID="Main">
+    <RecoveryNode number_of_retries="30" name="Navigate">
+      <PipelineSequence name="PlanAndFollow">
+        <RateController hz="2.0">
+          <RecoveryNode number_of_retries="1" name="Plan">
+            <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
+            <ClearEntireCostmap name="ClearGlobal" service_name="global_costmap/clear_entirely_global_costmap"/>
+          </RecoveryNode>
+        </RateController>
+        <RecoveryNode number_of_retries="1" name="Follow">
+          <FollowPath path="{path}" controller_id="FollowPath"/>
+          <ClearEntireCostmap name="ClearLocal" service_name="local_costmap/clear_entirely_local_costmap"/>
+        </RecoveryNode>
+      </PipelineSequence>
+      <ReactiveFallback name="Recover">
+        <GoalUpdated/>
+        <RoundRobin name="Actions">
+          <Wait wait_duration="3.0"/>
+          <Wait wait_duration="3.0"/>
+          <BackUp backup_dist="0.30" backup_speed="0.10"/>
+        </RoundRobin>
+      </ReactiveFallback>
+    </RecoveryNode>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,52 @@
+{
+ "scenario": "signal",
+ "title": "신호 횡단보도와 지나가는 차량",
+ "seed": 2,
+ "result": "도착",
+ "time": 101.9,
+ "distance": 77.2,
+ "goal_error": 0.271,
+ "ped_min": 0.992,
+ "ped_min_moving": 0.992,
+ "hit_person": false,
+ "hit_person_moving": false,
+ "box_min": 99.0,
+ "hit_box": false,
+ "waits": 0,
+ "stops_obstacle": 0,
+ "stops_data_gap": 3,
+ "road_m": 0.0,
+ "car_min": 10.93,
+ "hit_car": false,
+ "error": {
+  "localization": {
+   "mean": 0.03,
+   "p95": 0.043,
+   "max": 0.053,
+   "end": 0.036,
+   "yaw_mean": 0.01
+  },
+  "odom": {
+   "mean": 0.03,
+   "p95": 0.043,
+   "max": 0.053,
+   "end": 0.036,
+   "yaw_mean": 0.01
+  },
+  "gnss_xy": {
+   "mean": 2.106,
+   "p95": 3.239,
+   "max": 3.668,
+   "end": 1.223,
+   "yaw_mean": 33.43
+  },
+  "wheel_odom": {
+   "mean": 3.466,
+   "p95": 7.779,
+   "max": 8.63,
+   "end": 8.63,
+   "yaw_mean": 8.08
+  }
+ },
+ "ok": true
+}

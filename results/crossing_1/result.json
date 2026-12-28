@@ -1,0 +1,52 @@
+{
+ "scenario": "crossing",
+ "title": "옆에서 가로지르는 보행자",
+ "seed": 1,
+ "result": "도착",
+ "time": 101.9,
+ "distance": 77.0,
+ "goal_error": 0.234,
+ "ped_min": 2.786,
+ "ped_min_moving": 2.786,
+ "hit_person": false,
+ "hit_person_moving": false,
+ "box_min": 99.0,
+ "hit_box": false,
+ "waits": 0,
+ "stops_obstacle": 0,
+ "stops_data_gap": 3,
+ "road_m": 0.0,
+ "car_min": 99.0,
+ "hit_car": false,
+ "error": {
+  "localization": {
+   "mean": 0.024,
+   "p95": 0.034,
+   "max": 0.043,
+   "end": 0.016,
+   "yaw_mean": 0.01
+  },
+  "odom": {
+   "mean": 0.024,
+   "p95": 0.034,
+   "max": 0.043,
+   "end": 0.016,
+   "yaw_mean": 0.01
+  },
+  "gnss_xy": {
+   "mean": 2.03,
+   "p95": 3.078,
+   "max": 3.495,
+   "end": 0.908,
+   "yaw_mean": 37.06
+  },
+  "wheel_odom": {
+   "mean": 2.785,
+   "p95": 5.636,
+   "max": 6.247,
+   "end": 6.247,
+   "yaw_mean": 6.54
+  }
+ },
+ "ok": true
+}

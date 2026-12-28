@@ -1,0 +1,52 @@
+{
+ "scenario": "oncoming",
+ "title": "마주 오는 보행자·추월",
+ "seed": 1,
+ "result": "도착",
+ "time": 123.8,
+ "distance": 77.4,
+ "goal_error": 0.243,
+ "ped_min": -0.113,
+ "ped_min_moving": 0.566,
+ "hit_person": true,
+ "hit_person_moving": false,
+ "box_min": 99.0,
+ "hit_box": false,
+ "waits": 0,
+ "stops_obstacle": 1,
+ "stops_data_gap": 6,
+ "road_m": 0.0,
+ "car_min": 99.0,
+ "hit_car": false,
+ "error": {
+  "localization": {
+   "mean": 0.032,
+   "p95": 0.042,
+   "max": 0.065,
+   "end": 0.039,
+   "yaw_mean": 0.01
+  },
+  "odom": {
+   "mean": 0.032,
+   "p95": 0.042,
+   "max": 0.065,
+   "end": 0.039,
+   "yaw_mean": 0.01
+  },
+  "gnss_xy": {
+   "mean": 1.824,
+   "p95": 3.072,
+   "max": 3.521,
+   "end": 0.699,
+   "yaw_mean": 43.65
+  },
+  "wheel_odom": {
+   "mean": 2.609,
+   "p95": 5.323,
+   "max": 5.95,
+   "end": 5.95,
+   "yaw_mean": 5.99
+  }
+ },
+ "ok": true
+}

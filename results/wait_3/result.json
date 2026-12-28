@@ -1,0 +1,52 @@
+{
+ "scenario": "wait",
+ "title": "사람이 길을 막았다 비킴",
+ "seed": 3,
+ "result": "도착",
+ "time": 109.2,
+ "distance": 77.4,
+ "goal_error": 0.245,
+ "ped_min": 4.34,
+ "ped_min_moving": 4.34,
+ "hit_person": false,
+ "hit_person_moving": false,
+ "box_min": 99.0,
+ "hit_box": false,
+ "waits": 0,
+ "stops_obstacle": 0,
+ "stops_data_gap": 0,
+ "road_m": 0.0,
+ "car_min": 99.0,
+ "hit_car": false,
+ "error": {
+  "localization": {
+   "mean": 0.028,
+   "p95": 0.038,
+   "max": 0.052,
+   "end": 0.019,
+   "yaw_mean": 0.01
+  },
+  "odom": {
+   "mean": 0.028,
+   "p95": 0.038,
+   "max": 0.052,
+   "end": 0.019,
+   "yaw_mean": 0.01
+  },
+  "gnss_xy": {
+   "mean": 1.951,
+   "p95": 3.052,
+   "max": 3.491,
+   "end": 1.805,
+   "yaw_mean": 30.15
+  },
+  "wheel_odom": {
+   "mean": 3.805,
+   "p95": 7.482,
+   "max": 8.544,
+   "end": 8.544,
+   "yaw_mean": 9.39
+  }
+ },
+ "ok": true
+}

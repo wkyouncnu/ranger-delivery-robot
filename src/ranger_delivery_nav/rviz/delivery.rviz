@@ -1,0 +1,232 @@
+Panels: []
+Visualization Manager:
+  Class: Visualization Manager
+  Displays:
+  - Class: rviz_default_plugins/Map
+    Name: Walkway map
+    Enabled: true
+    Topic:
+      Value: /map
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+    Update Topic:
+      Value: /map_updates
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+    Color Scheme: map
+    Alpha: 0.35
+    Draw Behind: true
+  - Class: rviz_default_plugins/Map
+    Name: Local costmap
+    Enabled: false
+    Topic:
+      Value: /local_costmap/costmap
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+    Update Topic:
+      Value: /local_costmap/costmap_updates
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+    Color Scheme: costmap
+    Alpha: 0.45
+    Draw Behind: false
+  - Class: rviz_default_plugins/PointCloud2
+    Name: 3D map (FAST-LIO2)
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /map_points
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+    Style: Points
+    Size (m): 0.09
+    Size (Pixels): 3
+    Alpha: 0.8
+    Decay Time: 0
+    Selectable: false
+    Queue Size: 10
+    Position Transformer: XYZ
+    Color Transformer: AxisColor
+    Axis: Z
+    Autocompute Value Bounds:
+      Value: false
+      Min Value: -2.0
+      Max Value: 16.0
+    Use Fixed Frame: true
+    Invert Rainbow: false
+  - Class: rviz_default_plugins/PointCloud2
+    Name: Lidar now
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /lidar_now
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+    Style: Points
+    Size (m): 0.04
+    Size (Pixels): 3
+    Alpha: 0.5
+    Decay Time: 0.25
+    Selectable: false
+    Queue Size: 10
+    Position Transformer: XYZ
+    Color Transformer: FlatColor
+    Color: 120; 200; 255
+  - Class: rviz_default_plugins/PointCloud2
+    Name: Obstacles
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /obstacle_points
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+    Style: Flat Squares
+    Size (m): 0.1
+    Size (Pixels): 3
+    Alpha: 1.0
+    Decay Time: 0
+    Selectable: false
+    Queue Size: 10
+    Position Transformer: XYZ
+    Color Transformer: FlatColor
+    Color: 255; 60; 60
+  - Class: rviz_default_plugins/Path
+    Name: Global plan
+    Enabled: true
+    Topic:
+      Value: /plan
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+    Line Style: Billboards
+    Line Width: 0.12
+    Color: 30; 220; 120
+    Alpha: 1
+    Offset:
+      X: 0
+      Y: 0
+      Z: 0.08
+  - Class: rviz_default_plugins/MarkerArray
+    Name: MPPI samples
+    Enabled: true
+    Topic:
+      Value: /trajectories
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+    Namespaces: {}
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Moving people
+    Enabled: true
+    Topic:
+      Value: /tracks
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+    Namespaces: {}
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Moving cars
+    Enabled: true
+    Topic:
+      Value: /vehicle_markers
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+    Namespaces: {}
+  - Class: rviz_default_plugins/Polygon
+    Name: Stop zone
+    Enabled: true
+    Topic:
+      Value: /polygon_stop
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+    Color: 255; 40; 40
+    Alpha: 1
+  - Class: rviz_default_plugins/Polygon
+    Name: Slow zone
+    Enabled: true
+    Topic:
+      Value: /polygon_slow
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+    Color: 255; 190; 0
+    Alpha: 1
+  - Class: rviz_default_plugins/RobotModel
+    Name: Robot
+    Enabled: true
+    Description Topic:
+      Value: /robot_description
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+    Description Source: Topic
+    Visual Enabled: true
+    Collision Enabled: false
+    Alpha: 1
+  Enabled: true
+  Global Options:
+    Fixed Frame: map
+    Background Color: 18; 22; 32
+    Frame Rate: 20
+  Tools:
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/SetInitialPose
+    Topic:
+      Value: /initialpose
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+  - Class: rviz_default_plugins/SetGoal
+    Topic:
+      Value: /goal_pose
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+  Views:
+    Current:
+      Class: rviz_default_plugins/ThirdPersonFollower
+      Name: Follow
+      Target Frame: base_footprint
+      Distance: 25.0
+      Focal Point:
+        X: 6.0
+        Y: 0
+        Z: 0
+      Pitch: 0.6
+      Yaw: 3.3
+      Near Clip Distance: 0.01
+      Field of View: 0.785
+    Saved: null
+  Value: true
+Window Geometry:
+  Width: 992
+  Height: 992
+  X: 20
+  Y: 20
+  Hide Left Dock: true
+  Hide Right Dock: true

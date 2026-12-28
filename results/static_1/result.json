@@ -1,0 +1,52 @@
+{
+ "scenario": "static",
+ "title": "서 있는 사람·적치물",
+ "seed": 1,
+ "result": "도착",
+ "time": 108.2,
+ "distance": 78.2,
+ "goal_error": 0.216,
+ "ped_min": 0.775,
+ "ped_min_moving": 0.775,
+ "hit_person": false,
+ "hit_person_moving": false,
+ "box_min": 0.701,
+ "hit_box": false,
+ "waits": 0,
+ "stops_obstacle": 0,
+ "stops_data_gap": 2,
+ "road_m": 0.0,
+ "car_min": 99.0,
+ "hit_car": false,
+ "error": {
+  "localization": {
+   "mean": 0.027,
+   "p95": 0.039,
+   "max": 0.052,
+   "end": 0.03,
+   "yaw_mean": 0.02
+  },
+  "odom": {
+   "mean": 0.027,
+   "p95": 0.039,
+   "max": 0.052,
+   "end": 0.03,
+   "yaw_mean": 0.02
+  },
+  "gnss_xy": {
+   "mean": 1.956,
+   "p95": 3.061,
+   "max": 3.498,
+   "end": 1.301,
+   "yaw_mean": 28.87
+  },
+  "wheel_odom": {
+   "mean": 2.399,
+   "p95": 5.492,
+   "max": 6.091,
+   "end": 6.091,
+   "yaw_mean": 5.89
+  }
+ },
+ "ok": true
+}

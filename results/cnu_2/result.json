@@ -1,0 +1,38 @@
+{
+ "scenario": "cnu",
+ "title": "충남대: 공과대학 3호관 → 중앙도서관",
+ "seed": 2,
+ "result": "도착",
+ "time": 920.9,
+ "distance": 700.9,
+ "goal_error": 0.964,
+ "ped_min": -0.169,
+ "ped_min_moving": 0.398,
+ "hit_person": true,
+ "hit_person_moving": false,
+ "box_min": 0.418,
+ "hit_box": false,
+ "waits": 29,
+ "stops_obstacle": 0,
+ "stops_data_gap": 18,
+ "road_m": 0.0,
+ "car_min": 1.35,
+ "hit_car": false,
+ "error": {
+  "localization": {
+   "mean": 0.414,
+   "p95": 0.865,
+   "max": 0.933,
+   "end": 0.716,
+   "yaw_mean": 0.12
+  },
+  "gnss_xy": {
+   "mean": 1.852,
+   "p95": 3.366,
+   "max": 4.662,
+   "end": 1.102,
+   "yaw_mean": 109.54
+  }
+ },
+ "ok": true
+}

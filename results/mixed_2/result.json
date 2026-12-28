@@ -1,0 +1,52 @@
+{
+ "scenario": "mixed",
+ "title": "혼합 (정지·대향·횡단)",
+ "seed": 2,
+ "result": "도착",
+ "time": 140.7,
+ "distance": 77.8,
+ "goal_error": 0.252,
+ "ped_min": -0.25,
+ "ped_min_moving": 0.944,
+ "hit_person": true,
+ "hit_person_moving": false,
+ "box_min": 0.328,
+ "hit_box": false,
+ "waits": 0,
+ "stops_obstacle": 0,
+ "stops_data_gap": 9,
+ "road_m": 0.0,
+ "car_min": 99.0,
+ "hit_car": false,
+ "error": {
+  "localization": {
+   "mean": 0.027,
+   "p95": 0.042,
+   "max": 0.083,
+   "end": 0.013,
+   "yaw_mean": 0.02
+  },
+  "odom": {
+   "mean": 0.027,
+   "p95": 0.042,
+   "max": 0.083,
+   "end": 0.013,
+   "yaw_mean": 0.02
+  },
+  "gnss_xy": {
+   "mean": 1.789,
+   "p95": 3.02,
+   "max": 3.528,
+   "end": 1.853,
+   "yaw_mean": 45.67
+  },
+  "wheel_odom": {
+   "mean": 3.645,
+   "p95": 6.865,
+   "max": 8.164,
+   "end": 8.164,
+   "yaw_mean": 8.4
+  }
+ },
+ "ok": true
+}

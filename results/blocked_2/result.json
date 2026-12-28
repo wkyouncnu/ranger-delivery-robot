@@ -1,0 +1,52 @@
+{
+ "scenario": "blocked",
+ "title": "보도 폐쇄 우회",
+ "seed": 2,
+ "result": "도착",
+ "time": 143.3,
+ "distance": 104.3,
+ "goal_error": 0.243,
+ "ped_min": 99.0,
+ "ped_min_moving": 99.0,
+ "hit_person": false,
+ "hit_person_moving": false,
+ "box_min": 6.381,
+ "hit_box": false,
+ "waits": 0,
+ "stops_obstacle": 0,
+ "stops_data_gap": 5,
+ "road_m": 0.0,
+ "car_min": 99.0,
+ "hit_car": false,
+ "error": {
+  "localization": {
+   "mean": 0.024,
+   "p95": 0.034,
+   "max": 0.043,
+   "end": 0.015,
+   "yaw_mean": 0.03
+  },
+  "odom": {
+   "mean": 0.024,
+   "p95": 0.034,
+   "max": 0.043,
+   "end": 0.015,
+   "yaw_mean": 0.03
+  },
+  "gnss_xy": {
+   "mean": 1.788,
+   "p95": 3.019,
+   "max": 3.529,
+   "end": 1.876,
+   "yaw_mean": 51.74
+  },
+  "wheel_odom": {
+   "mean": 3.91,
+   "p95": 9.405,
+   "max": 10.535,
+   "end": 10.535,
+   "yaw_mean": 8.55
+  }
+ },
+ "ok": true
+}

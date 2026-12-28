@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>ranger_delivery_nav</name><version>0.1.0</version>
+  <description>Outdoor walkway navigation for a Ranger Mini 3.0 delivery / patrol robot (simulation)</description>
+  <maintainer email="wkyouncnu@users.noreply.github.com">AI-Field Robotics Laboratory</maintainer><license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend><depend>nav_msgs</depend><depend>sensor_msgs</depend><depend>std_msgs</depend><depend>geometry_msgs</depend><depend>tf2</depend><depend>tf2_ros</depend><depend>tf2_eigen</depend><depend>tf2_geometry_msgs</depend><depend>pcl_conversions</depend><depend>livox_ros_driver2</depend>
+  <exec_depend>ranger_mini_sim</exec_depend><exec_depend>fast_lio</exec_depend><exec_depend>navigation2</exec_depend><exec_depend>robot_localization</exec_depend><exec_depend>rviz2</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

@@ -1,0 +1,17 @@
+# 비교용: 라이다 없이 바퀴 + 차체 IMU + GNSS 융합 (robot_localization)
+ekf_gnss:
+  ros__parameters:
+    use_sim_time: true
+    frequency: 20.0
+    two_d_mode: true
+    publish_tf: false
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_footprint
+    world_frame: map
+    odom0: /wheel_odom
+    odom0_config: [false, false, false, false, false, false, true, true, false, false, false, false, false, false, false]
+    odom1: /gnss_xy
+    odom1_config: [true, true, false, false, false, false, false, false, false, false, false, false, false, false, false]
+    imu0: /imu
+    imu0_config: [false, false, false, false, false, false, false, false, false, false, false, true, false, false, false]

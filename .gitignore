@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+build/
+install/
+log/
+*.pcd
+*.rgb
+src/ranger_mini_sim/meshes/*.dae
+src/ranger_delivery_nav/meshes/actor/
+src/ranger_delivery_nav/meshes/cnu/

@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.10)
+project(ranger_mini_sim)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY launch worlds urdf meshes DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/four_ws.py scripts/drive_test.py DESTINATION lib/${PROJECT_NAME})
+ament_package()

@@ -1,0 +1,59 @@
+{
+ "scenario": "clear",
+ "title": "장애물 없음",
+ "seed": 2,
+ "result": "도착",
+ "time": 87.0,
+ "distance": 76.2,
+ "goal_error": 0.249,
+ "ped_min": 99.0,
+ "ped_min_moving": 99.0,
+ "hit_person": false,
+ "hit_person_moving": false,
+ "box_min": 99.0,
+ "hit_box": false,
+ "waits": 0,
+ "stops_obstacle": 0,
+ "stops_data_gap": 2,
+ "road_m": 0.0,
+ "car_min": 99.0,
+ "hit_car": false,
+ "error": {
+  "localization": {
+   "mean": 0.031,
+   "p95": 0.041,
+   "max": 0.059,
+   "end": 0.032,
+   "yaw_mean": 0.01
+  },
+  "odom": {
+   "mean": 0.031,
+   "p95": 0.041,
+   "max": 0.059,
+   "end": 0.032,
+   "yaw_mean": 0.01
+  },
+  "gnss_xy": {
+   "mean": 2.158,
+   "p95": 3.141,
+   "max": 3.528,
+   "end": 1.424,
+   "yaw_mean": 38.21
+  },
+  "wheel_odom": {
+   "mean": 3.358,
+   "p95": 6.929,
+   "max": 7.588,
+   "end": 7.588,
+   "yaw_mean": 7.54
+  },
+  "ekf_gnss": {
+   "mean": 2.129,
+   "p95": 2.874,
+   "max": 3.043,
+   "end": 1.239,
+   "yaw_mean": 5.87
+  }
+ },
+ "ok": true
+}

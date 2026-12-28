@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<robot name="ranger_low" xmlns:xacro="http://ros.org/wiki/xacro">
+<xacro:include filename="$(find livox_gz_sim)/urdf/mid360.xacro"/>
+<link name="base_footprint"/>
+<joint name="bf" type="fixed"><parent link="base_footprint"/><child link="base_link"/></joint>
+<link name="base_link"><inertial><origin xyz="0 0 0.21"/><mass value="58"/><inertia ixx="1.40167" iyy="2.69893" izz="3.71393" ixy="0" ixz="0" iyz="0"/></inertial>
+<visual><origin xyz="0 0 0.32"/><geometry><mesh filename="package://ranger_mini_sim/meshes/ranger_base.dae" scale="1000 1000 1000"/></geometry></visual>
+<collision><origin xyz="0 0 0.26"/><geometry><box size="0.72 0.30 0.16"/></geometry></collision></link>
+<joint name="module_j" type="fixed"><parent link="base_link"/><child link="module"/></joint>
+<link name="module"><inertial><origin xyz="0 0 0.50"/><mass value="23.9"/><inertia ixx="0.82475" iyy="1.37923" izz="1.39735" ixy="0" ixz="0" iyz="0"/></inertial>
+<visual><geometry><mesh filename="package://ranger_mini_sim/meshes/module_low.stl"/></geometry><material name="alu"><color rgba="0.78 0.80 0.83 1"/></material></visual>
+<collision><origin xyz="0 0 0.52"/><geometry><box size="0.70 0.50 0.34"/></geometry></collision></link>
+<link name="fl_steer"><inertial><origin xyz="0 0 0.04"/><mass value="1"/><inertia ixx=".0064" iyy=".0064" izz=".0105" ixy="0" ixz="0" iyz="0"/></inertial>
+<visual><geometry><mesh filename="package://ranger_mini_sim/meshes/steering_wheel.dae" scale="10 10 10"/></geometry></visual></link>
+<joint name="fl_steering_joint" type="revolute"><origin xyz="0.247 0.193 0.22"/><parent link="base_link"/><child link="fl_steer"/><axis xyz="0 0 1"/><limit lower="-2.1" upper="2.1" effort="60" velocity="6.28"/><dynamics damping="0.5" friction="0.1"/></joint>
+<link name="fl_wheel_link"><inertial><mass value="4"/><inertia ixx=".0121" iyy=".02" izz=".0121" ixy="0" ixz="0" iyz="0"/></inertial>
+<visual><geometry><mesh filename="package://ranger_mini_sim/meshes/wheel_v3.dae" scale="10 10 10"/></geometry></visual>
+<collision><origin rpy="1.570796 0 0"/><geometry><cylinder radius="0.1" length="0.06"/></geometry></collision></link>
+<joint name="fl_wheel" type="continuous"><origin xyz="0 0 -0.12"/><parent link="fl_steer"/><child link="fl_wheel_link"/><axis xyz="0 1 0"/><limit effort="60" velocity="25"/><dynamics damping="0.02"/></joint>
+<gazebo reference="fl_wheel_link"><mu1>0.9</mu1><mu2>0.9</mu2></gazebo>
+<gazebo><plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>fl_steering_joint</joint_name><topic>/fl_steer_cmd</topic><use_velocity_commands>true</use_velocity_commands><p_gain>12</p_gain><cmd_max>6.0</cmd_max><cmd_min>-6.0</cmd_min></plugin>
+<plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController"><joint_name>fl_wheel</joint_name><topic>/fl_wheel_cmd</topic></plugin></gazebo>
+<link name="fr_steer"><inertial><origin xyz="0 0 0.04"/><mass value="1"/><inertia ixx=".0064" iyy=".0064" izz=".0105" ixy="0" ixz="0" iyz="0"/></inertial>
+<visual><geometry><mesh filename="package://ranger_mini_sim/meshes/steering_wheel.dae" scale="10 10 10"/></geometry></visual></link>
+<joint name="fr_steering_joint" type="revolute"><origin xyz="0.247 -0.193 0.22"/><parent link="base_link"/><child link="fr_steer"/><axis xyz="0 0 1"/><limit lower="-2.1" upper="2.1" effort="60" velocity="6.28"/><dynamics damping="0.5" friction="0.1"/></joint>
+<link name="fr_wheel_link"><inertial><mass value="4"/><inertia ixx=".0121" iyy=".02" izz=".0121" ixy="0" ixz="0" iyz="0"/></inertial>
+<visual><geometry><mesh filename="package://ranger_mini_sim/meshes/wheel_v3.dae" scale="10 10 10"/></geometry></visual>
+<collision><origin rpy="1.570796 0 0"/><geometry><cylinder radius="0.1" length="0.06"/></geometry></collision></link>
+<joint name="fr_wheel" type="continuous"><origin xyz="0 0 -0.12"/><parent link="fr_steer"/><child link="fr_wheel_link"/><axis xyz="0 1 0"/><limit effort="60" velocity="25"/><dynamics damping="0.02"/></joint>
+<gazebo reference="fr_wheel_link"><mu1>0.9</mu1><mu2>0.9</mu2></gazebo>
+<gazebo><plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>fr_steering_joint</joint_name><topic>/fr_steer_cmd</topic><use_velocity_commands>true</use_velocity_commands><p_gain>12</p_gain><cmd_max>6.0</cmd_max><cmd_min>-6.0</cmd_min></plugin>
+<plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController"><joint_name>fr_wheel</joint_name><topic>/fr_wheel_cmd</topic></plugin></gazebo>
+<link name="rl_steer"><inertial><origin xyz="0 0 0.04"/><mass value="1"/><inertia ixx=".0064" iyy=".0064" izz=".0105" ixy="0" ixz="0" iyz="0"/></inertial>
+<visual><geometry><mesh filename="package://ranger_mini_sim/meshes/steering_wheel.dae" scale="10 10 10"/></geometry></visual></link>
+<joint name="rl_steering_joint" type="revolute"><origin xyz="-0.247 0.193 0.22"/><parent link="base_link"/><child link="rl_steer"/><axis xyz="0 0 1"/><limit lower="-2.1" upper="2.1" effort="60" velocity="6.28"/><dynamics damping="0.5" friction="0.1"/></joint>
+<link name="rl_wheel_link"><inertial><mass value="4"/><inertia ixx=".0121" iyy=".02" izz=".0121" ixy="0" ixz="0" iyz="0"/></inertial>
+<visual><geometry><mesh filename="package://ranger_mini_sim/meshes/wheel_v3.dae" scale="10 10 10"/></geometry></visual>
+<collision><origin rpy="1.570796 0 0"/><geometry><cylinder radius="0.1" length="0.06"/></geometry></collision></link>
+<joint name="rl_wheel" type="continuous"><origin xyz="0 0 -0.12"/><parent link="rl_steer"/><child link="rl_wheel_link"/><axis xyz="0 1 0"/><limit effort="60" velocity="25"/><dynamics damping="0.02"/></joint>
+<gazebo reference="rl_wheel_link"><mu1>0.9</mu1><mu2>0.9</mu2></gazebo>
+<gazebo><plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>rl_steering_joint</joint_name><topic>/rl_steer_cmd</topic><use_velocity_commands>true</use_velocity_commands><p_gain>12</p_gain><cmd_max>6.0</cmd_max><cmd_min>-6.0</cmd_min></plugin>
+<plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController"><joint_name>rl_wheel</joint_name><topic>/rl_wheel_cmd</topic></plugin></gazebo>
+<link name="rr_steer"><inertial><origin xyz="0 0 0.04"/><mass value="1"/><inertia ixx=".0064" iyy=".0064" izz=".0105" ixy="0" ixz="0" iyz="0"/></inertial>
+<visual><geometry><mesh filename="package://ranger_mini_sim/meshes/steering_wheel.dae" scale="10 10 10"/></geometry></visual></link>
+<joint name="rr_steering_joint" type="revolute"><origin xyz="-0.247 -0.193 0.22"/><parent link="base_link"/><child link="rr_steer"/><axis xyz="0 0 1"/><limit lower="-2.1" upper="2.1" effort="60" velocity="6.28"/><dynamics damping="0.5" friction="0.1"/></joint>
+<link name="rr_wheel_link"><inertial><mass value="4"/><inertia ixx=".0121" iyy=".02" izz=".0121" ixy="0" ixz="0" iyz="0"/></inertial>
+<visual><geometry><mesh filename="package://ranger_mini_sim/meshes/wheel_v3.dae" scale="10 10 10"/></geometry></visual>
+<collision><origin rpy="1.570796 0 0"/><geometry><cylinder radius="0.1" length="0.06"/></geometry></collision></link>
+<joint name="rr_wheel" type="continuous"><origin xyz="0 0 -0.12"/><parent link="rr_steer"/><child link="rr_wheel_link"/><axis xyz="0 1 0"/><limit effort="60" velocity="25"/><dynamics damping="0.02"/></joint>
+<gazebo reference="rr_wheel_link"><mu1>0.9</mu1><mu2>0.9</mu2></gazebo>
+<gazebo><plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>rr_steering_joint</joint_name><topic>/rr_steer_cmd</topic><use_velocity_commands>true</use_velocity_commands><p_gain>12</p_gain><cmd_max>6.0</cmd_max><cmd_min>-6.0</cmd_min></plugin>
+<plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController"><joint_name>rr_wheel</joint_name><topic>/rr_wheel_cmd</topic></plugin></gazebo>
+<xacro:mid360 parent="module" xfer_format="1"><origin xyz="0.345 0 1.00" rpy="0 0.0873 0"/></xacro:mid360>
+<link name="mast"><visual><origin xyz="0 0 0.83"/><geometry><cylinder radius="0.016" length="0.33"/></geometry><material name="alu"/></visual><visual><origin xyz="0 0 0.995"/><geometry><box size="0.09 0.09 0.008"/></geometry><material name="alu"/></visual></link><joint name="mast_j" type="fixed"><origin xyz="0.345 0 0"/><parent link="module"/><child link="mast"/></joint>
+<link name="d456"/><joint name="d456_j" type="fixed"><origin xyz="0.372 0 0.619" rpy="0 0.349 0"/><parent link="module"/><child link="d456"/></joint>
+<gazebo reference="d456"><sensor name="d456" type="rgbd_camera"><update_rate>10</update_rate><topic>d456</topic><gz_frame_id>d456</gz_frame_id><camera><horizontal_fov>1.518</horizontal_fov><image><width>424</width><height>265</height></image><clip><near>0.4</near><far>8</far></clip></camera></sensor></gazebo>
+<link name="gnss"/><joint name="gnss_j" type="fixed"><origin xyz="-0.285 0.215 0.90"/><parent link="module"/><child link="gnss"/></joint>
+<gazebo reference="gnss"><sensor name="gnss" type="navsat"><update_rate>5</update_rate><topic>gnss</topic><always_on>1</always_on><gz_frame_id>gnss</gz_frame_id></sensor></gazebo>
+<gazebo reference="base_link"><sensor name="imu" type="imu"><update_rate>100</update_rate><topic>imu</topic><always_on>1</always_on><gz_frame_id>base_link</gz_frame_id><imu><angular_velocity><x><noise type="gaussian"><mean>0</mean><stddev>0.002</stddev><bias_mean>0.0015</bias_mean><bias_stddev>0.0005</bias_stddev></noise></x><y><noise type="gaussian"><mean>0</mean><stddev>0.002</stddev><bias_mean>0.0015</bias_mean><bias_stddev>0.0005</bias_stddev></noise></y><z><noise type="gaussian"><mean>0</mean><stddev>0.002</stddev><bias_mean>0.0015</bias_mean><bias_stddev>0.0005</bias_stddev></noise></z></angular_velocity></imu></sensor></gazebo>
+<link name="chase"/><joint name="chase_j" type="fixed"><origin xyz="-4.0 1.3 2.6" rpy="0 0.34 -0.22"/><parent link="base_footprint"/><child link="chase"/></joint>
+<gazebo reference="chase"><sensor name="chase" type="camera"><update_rate>15</update_rate><topic>chase</topic><camera><horizontal_fov>1.15</horizontal_fov><image><width>960</width><height>900</height></image><clip><near>0.1</near><far>120</far></clip></camera></sensor></gazebo>
+<gazebo><plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher"><odom_topic>/ground_truth</odom_topic><odom_frame>world</odom_frame><robot_base_frame>base_footprint</robot_base_frame><odom_publish_frequency>50</odom_publish_frequency><dimensions>3</dimensions></plugin>
+<plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher"><topic>/joint_states</topic></plugin></gazebo>
+</robot>
